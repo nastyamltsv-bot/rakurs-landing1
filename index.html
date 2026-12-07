@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ракурс — спокойное переосмысление рабочего пути</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #FBFBF9;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #F4F4F1;
+      --bg-dark: #181818;
+      --ink-primary: #181818;
+      --ink-secondary: #5C5C59;
+      --ink-muted: #7A7A76;
+      --ink-inverse: #FFFFFF;
+      --sage: #D9ECCF;
+      --lavender: #E2E1FF;
+      --lemon: #ECECA6;
+      --sky: #C4E3FF;
+      --border-subtle: rgba(24, 24, 24, 0.08);
+      --border-strong: rgba(24, 24, 24, 0.14);
+      --radius-card: 28px;
+      --radius-banner: 36px;
+      --radius-pill: 999px;
+      --container-max: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 251, 249, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      height: 26px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-primary);
+    }
+
+    /* Shimmering pastel CTA buttons ("оставить заявку") */
+    .btn-shimmer {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(24, 24, 24, 0.1);
+      background: linear-gradient(120deg, #E2E1FF 0%, #D6EBFF 35%, #D9ECCF 70%, #E2E1FF 100%);
+      background-size: 240% 240%;
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: pastelShift 7s ease-in-out infinite;
+    }
+
+    .btn-shimmer::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -60%;
+      width: 45%;
+      height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: rotate(22deg);
+      animation: sheenSweep 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .btn-shimmer:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(24, 24, 24, 0.08);
+    }
+
+    @keyframes pastelShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes sheenSweep {
+      0%, 65% { left: -60%; opacity: 0; }
+      75% { opacity: 0.9; }
+      100% { left: 135%; opacity: 0; }
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-tint);
+      transform: translateY(-1px);
+    }
+
+    /* Sections & Decorative Ovals */
+    section {
+      position: relative;
+      padding: 76px 0;
+    }
+
+    .oval-cluster {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .oval-cluster svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--lavender);
+      color: var(--ink-primary);
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow.sage-pill { background: var(--sage); }
+    .eyebrow.lemon-pill { background: var(--lemon); }
+    .eyebrow.sky-pill { background: var(--sky); }
+
+    h1, h2, h3 {
+      margin: 0;
+      letter-spacing: -0.03em;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 56px;
+      padding-bottom: 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(38px, 4.8vw, 60px);
+      line-height: 1.08;
+      margin-bottom: 22px;
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      color: var(--ink-secondary);
+      max-width: 540px;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-note-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 18px 22px;
+      max-width: 520px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .hero-note-card strong {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    /* Pillars / Three Support Cards */
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 44px;
+    }
+
+    .section-title {
+      font-size: clamp(30px, 3.6vw, 44px);
+      line-height: 1.14;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pillar-card {
+      border-radius: var(--radius-card);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .pillar-card.sage { background: var(--sage); }
+    .pillar-card.lavender { background: var(--lavender); }
+    .pillar-card.lemon { background: var(--lemon); }
+
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    .pillar-badge-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      color: var(--ink-inverse);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .pillar-heading {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .pillar-text {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin: 0 0 22px;
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #E7E7E3;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .portrait-frame.anna img { object-position: center 18%; }
+    .portrait-frame.dmitry img { object-position: center 18%; }
+    .portrait-frame.maria img { object-position: center 20%; }
+
+    .person-caption {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .person-caption strong {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    /* Metrics + Interactive Rakurs Map */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .metric-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .metric-val {
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .metric-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      margin-bottom: 10px;
+      background: var(--bg-tint);
+    }
+
+    .metric-desc {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .map-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .map-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .week-pill {
+      background: var(--lavender);
+      color: var(--ink-primary);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-weight: 500;
+      font-size: 12px;
+    }
+
+    .map-heading {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .bars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .bar-item {
+      background: var(--bg-tint);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .bar-track {
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(24, 24, 24, 0.08);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-page);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .step-row.active {
+      border-color: var(--ink-primary);
+      background: var(--bg-surface);
+    }
+
+    .step-status {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--sage);
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .step-status.in-progress {
+      background: var(--lemon);
+    }
+
+    .map-media-wrap {
+      position: relative;
+      border-radius: 22px;
+      overflow: visible;
+      padding-bottom: 28px;
+    }
+
+    .map-photo-box {
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--bg-tint);
+    }
+
+    .map-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      will-change: transform;
+    }
+
+    .quiet-steps-sheet {
+      position: relative;
+      margin-left: auto;
+      margin-right: -14px;
+      margin-top: -46px;
+      max-width: 410px;
+      background: var(--bg-dark);
+      color: var(--ink-inverse);
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: 0 20px 42px rgba(24, 24, 24, 0.2);
+      z-index: 3;
+      opacity: 0.45;
+      transform: translate3d(10px, 26px, 0);
+      will-change: transform, opacity;
+    }
+
+    .quiet-steps-sheet h3 {
+      color: var(--ink-inverse);
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .quiet-steps-sheet p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* Honest Boundaries */
+    .boundaries-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .boundary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 32px;
+    }
+
+    .boundary-card ul {
+      margin: 16px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+
+    /* Lead Form Section */
+    .apply-shell {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-banner);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
+      align-items: start;
+      position: relative;
+      z-index: 2;
+    }
+
+    .form-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 7px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      font-size: 14px;
+      color: var(--ink-primary);
+    }
+
+    .field textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .consent-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 20px;
+    }
+
+    .consent-row input {
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: var(--ink-primary);
+      min-height: 20px;
+    }
+
+    /* Final Dark Banner ("новый ракурс") */
+    .final-banner-section {
+      padding-top: 36px;
+      padding-bottom: 48px;
+    }
+
+    .final-dark-banner {
+      position: relative;
+      background: var(--bg-dark);
+      color: var(--ink-inverse);
+      border-radius: var(--radius-banner);
+      min-height: 540px;
+      padding: 44px 48px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .final-slashes {
+      position: relative;
+      z-index: 2;
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .final-headline-wrap {
+      position: relative;
+      z-index: 2;
+      margin: 28px 0 36px;
+      text-align: left;
+    }
+
+    .final-headline {
+      margin: 0;
+      color: var(--ink-inverse);
+      font-size: clamp(44px, 6.2vw, 84px);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+      font-weight: 500;
+    }
+
+    .final-headline .line {
+      display: block;
+    }
+
+    .final-headline .glyph-a {
+      display: inline-block;
+      width: 0.56em;
+      height: 0.56em;
+      vertical-align: -0.02em;
+      margin: 0 0.025em;
+    }
+
+    .final-bottom-ovals {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: min(740px, 86%);
+      height: auto;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .final-cta-cluster {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .dark-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px 10px 22px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-dark);
+      color: var(--ink-inverse);
+      font-size: 15px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+    }
+
+    .dark-pill-btn .arrow-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--ink-inverse);
+      color: var(--bg-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .round-icon-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      color: var(--ink-inverse);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 24px 0 40px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .pillars-grid,
+      .map-card,
+      .boundaries-grid,
+      .apply-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .final-dark-banner {
+        padding: 32px 24px;
+        min-height: 480px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="ракурс">
+        <svg viewBox="0 0 156 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- р -->
+          <path d="M6 11.5H11.2V14.3C12.7 12.1 15 11 17.8 11C22.4 11 25.5 14.3 25.5 19.3C25.5 24.3 22.4 27.6 17.8 27.6C15.1 27.6 12.9 26.5 11.5 24.4V33H6V11.5ZM15.8 23.2C18.5 23.2 20.1 21.6 20.1 19.3C20.1 17 18.5 15.4 15.8 15.4C13.2 15.4 11.5 17 11.5 19.3C11.5 21.6 13.2 23.2 15.8 23.2Z" fill="currentColor"/>
+          <!-- а с фирменным наклонным овалом (-32°) -->
+          <g transform="translate(39, 19.3)">
+            <path d="M0 -8.3C5.2 -8.3 8.6 -5.1 8.6 0V8.1H3.6V5.7C2.2 7.4 0.1 8.3 -2.4 8.3C-6.5 8.3 -9.1 5.4 -9.1 0.3C-9.1 -5.1 -5.7 -8.3 0 -8.3ZM0.3 4.2C2.3 4.2 3.8 2.8 3.8 0.3C3.8 -2.3 2.3 -3.8 0.3 -3.8C-2.2 -3.8 -3.9 -2.1 -3.9 0.3C-3.9 2.7 -2.2 4.2 0.3 4.2Z" fill="currentColor"/>
+            <ellipse cx="0" cy="0.1" rx="3.4" ry="2.2" transform="rotate(-32)" fill="#FBFBF9"/>
+          </g>
+          <!-- к -->
+          <path d="M54.5 11.5H60.1V17.6L66.8 11.5H73.4L65.1 18.7L73.9 27.2H67.1L60.1 19.9V27.2H54.5V11.5Z" fill="currentColor"/>
+          <!-- у -->
+          <path d="M76.5 11.5H82.2L86.4 21.6L90.6 11.5H96.1L88.8 28.7C87.4 31.9 85.2 33.2 81.8 33.2H79.3V29H81.4C82.9 29 83.8 28.4 84.4 26.9L76.5 11.5Z" fill="currentColor"/>
+          <!-- р -->
+          <path d="M99.5 11.5H104.7V14.3C106.2 12.1 108.5 11 111.3 11C115.9 11 119 14.3 119 19.3C119 24.3 115.9 27.6 111.3 27.6C108.6 27.6 106.4 26.5 105 24.4V33H99.5V11.5ZM109.3 23.2C112 23.2 113.6 21.6 113.6 19.3C113.6 17 112 15.4 109.3 15.4C106.7 15.4 105 17 105 19.3C105 21.6 106.7 23.2 109.3 23.2Z" fill="currentColor"/>
+          <!-- с -->
+          <path d="M131.6 11C135.7 11 138.6 13.1 139.5 16.4H134.2C133.6 15.4 132.6 15 131.3 15C128.7 15 127 16.8 127 19.3C127 21.8 128.7 23.6 131.3 23.6C132.6 23.6 133.6 23.1 134.2 22.1H139.5C138.6 25.5 135.7 27.6 131.6 27.6C125.6 27.6 121.6 24.1 121.6 19.3C121.6 14.5 125.6 11 131.6 11Z" fill="currentColor"/>
+        </svg>
+      </a>
+
+      <nav class="nav-links" aria-label="Навигация по странице">
+        <a href="#pillars">три опоры</a>
+        <a href="#map">как это выглядит</a>
+        <a href="#boundaries">честные рамки</a>
+        <a href="#apply">заявка</a>
+      </nav>
+
+      <a href="#apply" class="btn-shimmer">оставить заявку →</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">спокойный карьерный разбор</span>
+          <h1 class="hero-title">когда в текущей работе стало тесно, но не хочется всё менять подряд</h1>
+          <p class="hero-subtitle">
+            ракурс помогает спокойно разложить ценности и переносимые навыки, увидеть соседние роли и проверить новое направление обратимым шагом — без увольнения в никуда и без резких ставок.
+          </p>
+          <div class="hero-actions">
+            <a href="#apply" class="btn-shimmer">оставить заявку →</a>
+            <a href="#map" class="btn-ghost">посмотреть подход</a>
+          </div>
+          <div class="hero-note-card">
+            <strong>Без «курсов-спасателей» и шаблонов:</strong> опираемся на то, что уже умеете и цените, чтобы следующий шаг был взвешенным.
+          </div>
+        </div>
+
+        <div class="oval-cluster" aria-hidden="true">
+          <svg viewBox="0 0 560 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="185" cy="185" rx="130" ry="96" transform="rotate(-24 185 185)" fill="#E2E1FF" fill-opacity="0.32"/>
+            <ellipse cx="325" cy="245" rx="145" ry="104" transform="rotate(18 325 245)" fill="#ECECA6" fill-opacity="0.30"/>
+            <ellipse cx="255" cy="315" rx="122" ry="88" transform="rotate(-11 255 315)" fill="#D9ECCF" fill-opacity="0.31"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Pillars Section -->
+    <section id="pillars">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow sage-pill">ритм без резких ставок</span>
+          <h2 class="section-title">три опоры, которые превращают сомнения в спокойное движение вперёд</h2>
+        </div>
+
+        <div class="oval-cluster" style="position: absolute; right: 4%; top: 42px;" aria-hidden="true">
+          <svg viewBox="0 0 560 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="205" cy="175" rx="136" ry="98" transform="rotate(21 205 175)" fill="#D9ECCF" fill-opacity="0.30"/>
+            <ellipse cx="345" cy="225" rx="128" ry="92" transform="rotate(-19 345 225)" fill="#E2E1FF" fill-opacity="0.29"/>
+            <ellipse cx="275" cy="295" rx="140" ry="96" transform="rotate(12 275 295)" fill="#C4E3FF" fill-opacity="0.28"/>
+          </svg>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Card 1 -->
+          <article class="pillar-card sage">
+            <div>
+              <div class="pillar-top">
+                <span>\ шаг 01 · ясность</span>
+                <span class="pillar-badge-icon">✦</span>
+              </div>
+              <h3 class="pillar-heading">начните с опоры</h3>
+              <p class="pillar-text">
+                Разбираем ценности и сильные стороны за 15 минут — чтобы видеть реальную точку опоры.
+              </p>
+            </div>
+            <div>
+              <div class="portrait-frame anna">
+                <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23EAF3E4'/%3E%3Cellipse cx='400' cy='230' rx='105' ry='120' fill='%23D6B89C'/%3E%3Cpath d='M295 215C295 145 340 105 400 105C460 105 505 145 505 215C505 190 480 165 400 165C320 165 295 190 295 215Z' fill='%235B4333'/%3E%3Cpath d='M230 600C230 465 305 395 400 395C495 395 570 465 570 600Z' fill='%23FFFFFF'/%3E%3Crect x='362' y='335' width='76' height='70' rx='30' fill='%23C9A98C'/%3E%3C/svg%3E" alt="Анна" />
+              </div>
+              <div class="person-caption">
+                <strong>Анна, 29</strong>
+                <span>продуктовый дизайнер</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="pillar-card lavender">
+            <div>
+              <div class="pillar-top">
+                <span>\ шаг 02 · в своём темпе</span>
+                <span class="pillar-badge-icon">◎</span>
+              </div>
+              <h3 class="pillar-heading">проверяйте в пути</h3>
+              <p class="pillar-text">
+                Переводим прошлый опыт в соседние роли и подбираем обратимые задачи на рабочую неделю.
+              </p>
+            </div>
+            <div>
+              <div class="portrait-frame dmitry">
+                <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23ECEBFF'/%3E%3Cellipse cx='400' cy='235' rx='108' ry='124' fill='%23D8B89B'/%3E%3Cpath d='M292 210C292 132 342 92 400 92C458 92 508 132 508 210C495 162 455 142 400 142C345 142 305 162 292 210Z' fill='%232D241E'/%3E%3Cg stroke='%2325201C' stroke-width='8' fill='none'%3E%3Ccircle cx='358' cy='232' r='34' rx='38' ry='28'/%3E%3Ccircle cx='442' cy='232' r='34' rx='38' ry='28'/%3E%3Cline x1='396' y1='230' x2='404' y2='230'/%3E%3C/g%3E%3Cpath d='M225 600C225 462 302 392 400 392C498 392 575 462 575 600Z' fill='%2333496B'/%3E%3Cpath d='M352 394L400 475L448 394Z' fill='%23E2E4E8'/%3E%3C/svg%3E" alt="Дмитрий" />
+              </div>
+              <div class="person-caption">
+                <strong>Дмитрий, 34</strong>
+                <span>аналитик данных</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="pillar-card lemon">
+            <div>
+              <div class="pillar-top">
+                <span>\ шаг 03 · уверенный выбор</span>
+                <span class="pillar-badge-icon">◈</span>
+              </div>
+              <h3 class="pillar-heading">решайте спокойно</h3>
+              <p class="pillar-text">
+                Фиксируете выводы после короткой практики и переходите только туда, где уже проверено.
+              </p>
+            </div>
+            <div>
+              <div class="portrait-frame maria">
+                <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23F5F4C8'/%3E%3Cellipse cx='400' cy='235' rx='104' ry='118' fill='%23DABBA0'/%3E%3Cpath d='M292 225C292 140 340 98 400 98C460 98 508 140 508 225L522 375H472L470 210C455 165 430 152 400 152C370 152 345 165 330 210L328 375H278Z' fill='%23473326'/%3E%3Cpath d='M232 600C232 465 306 395 400 395C494 395 568 465 568 600Z' fill='%23181818'/%3E%3C/svg%3E" alt="Мария" />
+              </div>
+              <div class="person-caption">
+                <strong>Мария, 31</strong>
+                <span>операционный менеджер</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rakurs Map & Metrics Section -->
+    <section id="map">
+      <div class="container">
+        <div class="metrics-row">
+          <div class="metric-box">
+            <div class="metric-val">4 шага</div>
+            <span class="metric-tag" style="background: var(--sage);">понятный маршрут</span>
+            <p class="metric-desc">От честной диагностики текущей ситуации до обратимой мини-пробы.</p>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">15 мин</div>
+            <span class="metric-tag" style="background: var(--lavender);">взрослый ритм</span>
+            <p class="metric-desc">Короткие рабочие сессии, которые вписываются в обычный график.</p>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">0 ₽</div>
+            <span class="metric-tag" style="background: var(--sky);">без потери дохода</span>
+            <p class="metric-desc">Проверка гипотез проходит параллельно с текущей занятостью.</p>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">100%</div>
+            <span class="metric-tag" style="background: var(--lemon);">опора на ваш опыт</span>
+            <p class="metric-desc">Переносимые навыки и ценности становятся основой нового шага.</p>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <div>
+            <div class="map-top-meta">
+              <span>карта ракурса · пример разбора</span>
+              <span class="week-pill" id="mapWeekBadge">неделя 2 из 3</span>
+            </div>
+            <h2 class="map-heading" id="mapScenarioTitle">переход в смежную роль без потери опоры</h2>
+
+            <div class="bars-grid">
+              <div class="bar-item">
+                <div class="bar-head">
+                  <span>переносимые навыки</span>
+                  <strong id="skillPct">84%</strong>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" id="skillBar" style="width: 84%; background: var(--sage);"></div>
+                </div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-head">
+                  <span>ясность критериев</span>
+                  <strong id="clarityPct">90%</strong>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" id="clarityBar" style="width: 90%; background: var(--lavender);"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="steps-list" role="tablist" aria-label="Этапы разбора">
+              <button type="button" class="step-row" data-step="1" data-week="неделя 1 из 3" data-skill="72%" data-clarity="78%">
+                <span>1. зафиксированы личные якоря и границы</span>
+                <span class="step-status">готово</span>
+              </button>
+              <button type="button" class="step-row" data-step="2" data-week="неделя 2 из 3" data-skill="84%" data-clarity="90%">
+                <span>2. выделены 2–3 соседних направления</span>
+                <span class="step-status">готово</span>
+              </button>
+              <button type="button" class="step-row active" data-step="3" data-week="неделя 3 из 3" data-skill="92%" data-clarity="95%">
+                <span>3. мини-проба: короткий разбор кейса</span>
+                <span class="step-status in-progress">в процессе</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="map-media-wrap">
+            <div class="map-photo-box">
+              <img id="mapScenePhoto" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23F3F2EC'/%3E%3Crect x='115' y='65' width='255' height='310' rx='12' fill='%23FFFFFF' stroke='%23E2E1DC' stroke-width='4'/%3E%3Cline x1='242' y1='65' x2='242' y2='375' stroke='%23E2E1DC' stroke-width='4'/%3E%3Cline x1='115' y1='210' x2='370' y2='210' stroke='%23E2E1DC' stroke-width='4'/%3E%3Cellipse cx='475' cy='255' rx='78' ry='88' fill='%23D8B89B'/%3E%3Cpath d='M402 235C405 178 438 152 478 152C518 152 548 182 552 245C532 205 505 192 472 195C438 198 416 212 402 235Z' fill='%236A5240'/%3E%3Cpath d='M355 510C362 400 412 345 480 345C548 345 595 400 605 510Z' fill='%23E6DEC8'/%3E%3Crect x='0' y='445' width='800' height='155' fill='%23DFD8C8'/%3E%3Cpolygon points='170,455 370,455 395,482 145,482' fill='%23D6D8DC'/%3E%3Crect x='195' y='315' width='150' height='140' rx='8' fill='%23ECEEF2' stroke='%23C8CCD2' stroke-width='3'/%3E%3C/svg%3E" alt="Работа за ноутбуком у светлого окна" />
+            </div>
+            <aside class="quiet-steps-sheet" id="quietStepsSheet" aria-label="Трек спокойных шагов">
+              <h3>трек спокойных шагов</h3>
+              <p>Отмечайте наблюдения после каждой встречи или мини-задачи: вы ясно видите, что даёт энергию и помогает принять взвешенное решение.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Boundaries -->
+    <section id="boundaries">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">честные рамки</span>
+          <h2 class="section-title">без иллюзий и давления: что даёт ракурс и чего здесь нет</h2>
+        </div>
+
+        <div class="oval-cluster" style="position: absolute; left: 2%; bottom: 16px;" aria-hidden="true">
+          <svg viewBox="0 0 560 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="195" cy="190" rx="134" ry="96" transform="rotate(-22 195 190)" fill="#E2E1FF" fill-opacity="0.30"/>
+            <ellipse cx="335" cy="235" rx="142" ry="102" transform="rotate(17 335 235)" fill="#ECECA6" fill-opacity="0.28"/>
+            <ellipse cx="265" cy="300" rx="124" ry="88" transform="rotate(-14 265 300)" fill="#C4E3FF" fill-opacity="0.29"/>
+          </svg>
+        </div>
+
+        <div class="boundaries-grid">
+          <article class="boundary-card">
+            <span class="eyebrow sage-pill">что даёт ракурс</span>
+            <ul>
+              <li>Структурированный разбор вашей рабочей ситуации без оценки и навязанных сценариев.</li>
+              <li>Карту ваших ценностей, переносимых навыков и 2–3 реалистичных направления для проверки.</li>
+              <li>План обратимой проверки выбранной гипотезы параллельно с текущей занятостью.</li>
+            </ul>
+          </article>
+
+          <article class="boundary-card">
+            <span class="eyebrow sky-pill">чего здесь нет</span>
+            <ul>
+              <li>Обещаний «найти призвание за 5 минут» по абстрактному тесту личности.</li>
+              <li>Призывов срочно уволиться и «прыгнуть в неизвестность ради мечты».</li>
+              <li>Навязчивых продаж дорогих курсов и агрессивных воронок дожима.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lead Form Section -->
+    <section id="apply">
+      <div class="container">
+        <div class="oval-cluster" style="position: absolute; left: 5%; top: 18px;" aria-hidden="true">
+          <svg viewBox="0 0 580 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="190" cy="240" rx="116" ry="148" transform="rotate(-25 190 240)" fill="#C4E3FF" fill-opacity="0.28"/>
+            <ellipse cx="305" cy="185" rx="124" ry="156" transform="rotate(19 305 185)" fill="#E2E1FF" fill-opacity="0.30"/>
+            <ellipse cx="405" cy="260" rx="132" ry="164" transform="rotate(-12 405 260)" fill="#ECECA6" fill-opacity="0.30"/>
+          </svg>
+        </div>
+
+        <div class="apply-shell">
+          <div>
+            <span class="eyebrow">оставить заявку</span>
+            <h2 class="section-title" style="margin-bottom: 18px;">попробовать разбор на своей рабочей ситуации</h2>
+            <p class="hero-subtitle" style="margin-bottom: 24px;">
+              Оставьте контакт — мы пришлём доступ к первому разбору «ракурса» и поможем собрать спокойный план проверки нового направления.
+            </p>
+            <div class="hero-note-card">
+              <strong>Что будет после отправки:</strong> напишем вам в Telegram или на почту в течение дня, без спама и звонков.
+            </div>
+          </div>
+
+          <div class="form-box">
+            <form id="leadForm" novalidate>
+              <div class="field">
+                <label for="name">Как к вам обращаться *</label>
+                <input id="name" name="name" type="text" placeholder="Например, Анна" required />
+              </div>
+
+              <div class="field">
+                <label for="contact">Telegram или электронная почта *</label>
+                <input id="contact" name="contact" type="text" placeholder="@username или name@mail.ru" required />
+              </div>
+
+              <div class="field">
+                <label for="situation">Что сейчас ближе всего?</label>
+                <select id="situation" name="situation">
+                  <option value="Стало тесно в текущей работе, хочу разобраться">Стало тесно в текущей работе, хочу разобраться</option>
+                  <option value="Думаю о переходе в соседнюю роль или сферу">Думаю о переходе в соседнюю роль или сферу</option>
+                  <option value="Хочу проверить гипотезу без резкого увольнения">Хочу проверить гипотезу без резкого увольнения</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="notes">Пара слов о ситуации (необязательно)</label>
+                <textarea id="notes" name="notes" placeholder="Кем работаете сейчас и что хочется изменить"></textarea>
+              </div>
+
+              <label class="consent-row">
+                <input id="consent" name="consent" type="checkbox" checked required />
+                <span>Соглашаюсь на обработку указанных контактных данных для ответа на заявку.</span>
+              </label>
+
+              <button type="submit" class="btn-shimmer" style="width: 100%;">оставить заявку →</button>
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Dark Banner ("новый ракурс") -->
+    <section class="final-banner-section">
+      <div class="container">
+        <div class="final-dark-banner">
+          <div class="final-slashes">
+            // ценности и личные якоря<br />
+            // переносимые навыки<br />
+            // обратимые шаги на неделю<br />
+            // спокойный темп без увольнения
+          </div>
+
+          <div class="final-headline-wrap">
+            <h2 class="final-headline" aria-label="новый ракурс">
+              <span class="line">новый</span>
+              <span class="line">р<svg class="glyph-a" viewBox="-10 -10 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 -8.3C5.2 -8.3 8.6 -5.1 8.6 0V8.1H3.6V5.7C2.2 7.4 0.1 8.3 -2.4 8.3C-6.5 8.3 -9.1 5.4 -9.1 0.3C-9.1 -5.1 -5.7 -8.3 0 -8.3ZM0.3 4.2C2.3 4.2 3.8 2.8 3.8 0.3C3.8 -2.3 2.3 -3.8 0.3 -3.8C-2.2 -3.8 -3.9 -2.1 -3.9 0.3C-3.9 2.7 -2.2 4.2 0.3 4.2Z" fill="#FFFFFF"/><ellipse cx="0" cy="0.1" rx="3.4" ry="2.2" transform="rotate(-32)" fill="#181818"/></svg>курс</span>
+            </h2>
+          </div>
+
+          <!-- Three elongated semi-transparent ovals in bottom-right -->
+          <svg class="final-bottom-ovals" viewBox="0 0 740 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="290" cy="235" rx="185" ry="96" transform="rotate(-14 290 235)" fill="#E2E1FF" fill-opacity="0.62"/>
+            <ellipse cx="445" cy="215" rx="205" ry="112" transform="rotate(9 445 215)" fill="#D9ECCF" fill-opacity="0.64"/>
+            <ellipse cx="585" cy="205" rx="225" ry="126" transform="rotate(-11 585 205)" fill="#ECECA6" fill-opacity="0.68"/>
+          </svg>
+
+          <div class="final-cta-cluster">
+            <a href="#apply" class="dark-pill-btn">
+              <span>оставить заявку</span>
+              <span class="arrow-circle">↗</span>
+            </a>
+            <a href="#apply" class="round-icon-btn" aria-label="Telegram">✈</a>
+            <a href="#apply" class="round-icon-btn" aria-label="Почта">✉</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <a href="#top" class="brand-mark" aria-label="ракурс">
+          <svg viewBox="0 0 156 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 11.5H11.2V14.3C12.7 12.1 15 11 17.8 11C22.4 11 25.5 14.3 25.5 19.3C25.5 24.3 22.4 27.6 17.8 27.6C15.1 27.6 12.9 26.5 11.5 24.4V33H6V11.5ZM15.8 23.2C18.5 23.2 20.1 21.6 20.1 19.3C20.1 17 18.5 15.4 15.8 15.4C13.2 15.4 11.5 17 11.5 19.3C11.5 21.6 13.2 23.2 15.8 23.2Z" fill="currentColor"/>
+            <g transform="translate(39, 19.3)">
+              <path d="M0 -8.3C5.2 -8.3 8.6 -5.1 8.6 0V8.1H3.6V5.7C2.2 7.4 0.1 8.3 -2.4 8.3C-6.5 8.3 -9.1 5.4 -9.1 0.3C-9.1 -5.1 -5.7 -8.3 0 -8.3ZM0.3 4.2C2.3 4.2 3.8 2.8 3.8 0.3C3.8 -2.3 2.3 -3.8 0.3 -3.8C-2.2 -3.8 -3.9 -2.1 -3.9 0.3C-3.9 2.7 -2.2 4.2 0.3 4.2Z" fill="currentColor"/>
+              <ellipse cx="0" cy="0.1" rx="3.4" ry="2.2" transform="rotate(-32)" fill="#FBFBF9"/>
+            </g>
+            <path d="M54.5 11.5H60.1V17.6L66.8 11.5H73.4L65.1 18.7L73.9 27.2H67.1L60.1 19.9V27.2H54.5V11.5Z" fill="currentColor"/>
+            <path d="M76.5 11.5H82.2L86.4 21.6L90.6 11.5H96.1L88.8 28.7C87.4 31.9 85.2 33.2 81.8 33.2H79.3V29H81.4C82.9 29 83.8 28.4 84.4 26.9L76.5 11.5Z" fill="currentColor"/>
+            <path d="M99.5 11.5H104.7V14.3C106.2 12.1 108.5 11 111.3 11C115.9 11 119 14.3 119 19.3C119 24.3 115.9 27.6 111.3 27.6C108.6 27.6 106.4 26.5 105 24.4V33H99.5V11.5ZM109.3 23.2C112 23.2 113.6 21.6 113.6 19.3C113.6 17 112 15.4 109.3 15.4C106.7 15.4 105 17 105 19.3C105 21.6 106.7 23.2 109.3 23.2Z" fill="currentColor"/>
+            <path d="M131.6 11C135.7 11 138.6 13.1 139.5 16.4H134.2C133.6 15.4 132.6 15 131.3 15C128.7 15 127 16.8 127 19.3C127 21.8 128.7 23.6 131.3 23.6C132.6 23.6 133.6 23.1 134.2 22.1H139.5C138.6 25.5 135.7 27.6 131.6 27.6C125.6 27.6 121.6 24.1 121.6 19.3C121.6 14.5 125.6 11 131.6 11Z" fill="currentColor"/>
+          </svg>
+        </a>
+        <span>© 2026 — спокойное переосмысление рабочего пути</span>
+      </div>
+      <span>контакты используются только для связи по вашей заявке</span>
+    </div>
+  </footer>
+
+  <script>
+/*
+  Google Apps Script для записи заявок с лендинга «ракурс» в Google Таблицу:
+  1. Откройте нужную Google Таблицу -> Расширения -> Apps Script.
+  2. Вставьте код ниже и сохраните проект.
+  3. Нажмите «Развернуть» -> «Новое развертывание» -> тип «Веб-приложение».
+  4. В «У кого есть доступ» выберите «Все» (Anyone), разверните и скопируйте URL веб-приложения.
+  5. Вставьте скопированный URL в CONFIG.formEndpoint в этом файле.
+
+  function doPost(e) {
+    try {
+      var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+      if (sheet.getLastRow() === 0) {
+        sheet.appendRow([
+          'timestamp',
+          'name',
+          'contact',
+          'situation',
+          'notes',
+          'page_url',
+          'utm_source',
+          'utm_medium',
+          'utm_campaign',
+          'utm_content',
+          'utm_term'
+        ]);
+      }
+      var data = JSON.parse(e.postData.contents || '{}');
+      sheet.appendRow([
+        data.timestamp || new Date().toISOString(),
+        data.name || '',
+        data.contact || '',
+        data.situation || '',
+        data.notes || '',
+        data.page_url || '',
+        data.utm_source || '',
+        data.utm_medium || '',
+        data.utm_campaign || '',
+        data.utm_content || '',
+        data.utm_term || ''
+      ]);
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: true }))
+        .setMimeType(ContentService.MimeType.JSON);
+    } catch (err) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+*/
+
+    const CONFIG = {
+      // Вставьте сюда URL веб-приложения Google Apps Script (формат https://script.google.com/macros/s/.../exec)
+      formEndpoint: '',
+      ymCounterId: '',
+      vkPixelId: ''
+    };
+
+    // Interactive Rakurs Map step switcher
+    const stepButtons = document.querySelectorAll('.step-row');
+    const weekBadge = document.getElementById('mapWeekBadge');
+    const skillPct = document.getElementById('skillPct');
+    const skillBar = document.getElementById('skillBar');
+    const clarityPct = document.getElementById('clarityPct');
+    const clarityBar = document.getElementById('clarityBar');
+
+    stepButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stepButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (weekBadge) weekBadge.textContent = btn.dataset.week || 'неделя 2 из 3';
+        if (skillPct && skillBar) {
+          skillPct.textContent = btn.dataset.skill || '84%';
+          skillBar.style.width = btn.dataset.skill || '84%';
+        }
+        if (clarityPct && clarityBar) {
+          clarityPct.textContent = btn.dataset.clarity || '90%';
+          clarityBar.style.width = btn.dataset.clarity || '90%';
+        }
+      });
+    });
+
+    // Smooth scroll fade-in & overlap motion for "трек спокойных шагов"
+    const quietSheet = document.getElementById('quietStepsSheet');
+    const mapScenePhoto = document.querySelector('#mapScenePhoto');
+    const mapMediaWrap = document.querySelector('.map-media-wrap');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function updateQuietStepsScroll() {
+      if (!quietSheet) return;
+      if (prefersReducedMotion) {
+        quietSheet.style.opacity = '1';
+        quietSheet.style.transform = 'translate3d(0, 0, 0)';
+        return;
+      }
+      const anchor = mapMediaWrap || quietSheet;
+      const rect = anchor.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      const rawProgress = (vh - rect.top) / (vh * 0.72);
+      const progress = Math.max(0, Math.min(1, rawProgress));
+      const eased = progress * progress * (3 - 2 * progress);
+
+      const opacity = 0.25 + eased * 0.75;
+      const translateX = 18 - eased * 32; // drifts left slightly over the photo
+      const translateY = 34 - eased * 54; // rises upward into the photo
+
+      quietSheet.style.opacity = opacity.toFixed(3);
+      quietSheet.style.transform = `translate3d(${translateX.toFixed(1)}px, ${translateY.toFixed(1)}px, 0)`;
+
+      if (mapScenePhoto) {
+        const photoShiftY = (eased - 0.5) * -10;
+        mapScenePhoto.style.transform = `translate3d(0, ${photoShiftY.toFixed(1)}px, 0) scale(1.03)`;
+      }
+    }
+
+    if (!prefersReducedMotion) {
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateQuietStepsScroll();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateQuietStepsScroll, { passive: true });
+    }
+    updateQuietStepsScroll();
+
+    // Form submission with UTM tracking
+    const leadForm = document.getElementById('leadForm');
+    const formStatus = document.getElementById('formStatus');
+
+    function getUtmParams() {
+      const params = new URLSearchParams(window.location.search);
+      return {
+        utm_source: params.get('utm_source') || '',
+        utm_medium: params.get('utm_medium') || '',
+        utm_campaign: params.get('utm_campaign') || '',
+        utm_content: params.get('utm_content') || '',
+        utm_term: params.get('utm_term') || ''
+      };
+    }
+
+    if (leadForm) {
+      leadForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('name');
+        const contactInput = document.getElementById('contact');
+        const situationInput = document.getElementById('situation');
+        const notesInput = document.getElementById('notes');
+        const consentInput = document.getElementById('consent');
+
+        if (!nameInput.value.trim() || !contactInput.value.trim()) {
+          formStatus.textContent = 'Пожалуйста, укажите имя и контакт для связи.';
+          return;
+        }
+        if (!consentInput.checked) {
+          formStatus.textContent = 'Подтвердите согласие на обработку контактных данных.';
+          return;
+        }
+
+        const payload = {
+          timestamp: new Date().toISOString(),
+          name: nameInput.value.trim(),
+          contact: contactInput.value.trim(),
+          situation: situationInput.value,
+          notes: notesInput.value.trim(),
+          page_url: window.location.href,
+          ...getUtmParams()
+        };
+
+        try {
+          if (CONFIG.formEndpoint) {
+            await fetch(CONFIG.formEndpoint, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+          }
+          if (CONFIG.ymCounterId && typeof window.ym === 'function') {
+            window.ym(Number(CONFIG.ymCounterId), 'reachGoal', 'lead_submit');
+          }
+          if (CONFIG.vkPixelId && typeof window.VK !== 'undefined' && window.VK.Retargeting) {
+            window.VK.Retargeting.Init(CONFIG.vkPixelId);
+            window.VK.Retargeting.Event('lead');
+          }
+          formStatus.textContent = 'Заявка принята — напишем вам в течение дня.';
+          leadForm.reset();
+          consentInput.checked = true;
+        } catch (err) {
+          formStatus.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или напишите напрямую.';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
